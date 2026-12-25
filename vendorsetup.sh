@@ -89,13 +89,13 @@ if [ "$(echo "$1" | tr '[:upper:]' '[:lower:]')" = "galaxian" -o "$FOX_BUILD_DEV
 
     # Version / maintainer
     export FOX_MAINTAINER_PATCH_VERSION="1"
-    export OF_MAINTAINER="Samaksh Kamboj"
+    export OF_MAINTAINER="zer0static"
 
     # Virtual A/B (dynamic partitions + vendor_boot recovery)
     export FOX_TARGET_DEVICES="Galaxian,galaxian,A001T"
     export FOX_VIRTUAL_AB_DEVICE=1
     export FOX_VENDOR_BOOT_RECOVERY=1
-    export OF_NO_REFLASH_CURRENT_ORANGEFOX=1
+    export OF_NO_REFLASH_CURRENT_ORANGEFOX=0
     export OF_FORCE_PREBUILT_KERNEL=1
 
     # Build VARs
