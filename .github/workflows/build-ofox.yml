@@ -32,11 +32,11 @@ jobs:
     env:
       FOX_BRANCH: ${{ github.event.inputs.fox_branch || '16.0' }}
       DEVICE: Galaxian
-      LUNCH: fox_Galaxian-bp2a-eng
+      LUNCH: fox_Galaxian-ap2a-eng
       USE_CCACHE: "1"
       CCACHE_DIR: /tmp/ccache
       CCACHE_EXEC: /usr/bin/ccache
-      CCACHE_MAXSIZE: 2G
+      CCACHE_MAXSIZE: 5G
       CCACHE_COMPRESS: "1"
 
     steps:
@@ -46,7 +46,7 @@ jobs:
       - name: Add swap
         uses: pierotofy/set-swap-space@fc79b3f67fa8a838184ce84a674ca12238d2c761
         with:
-          swap-size-gb: 12
+          swap-size-gb: 20
 
       - name: Install build dependencies
         run: |
