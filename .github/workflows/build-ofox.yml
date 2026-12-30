@@ -166,6 +166,8 @@ jobs:
 
       - name: Build OrangeFox
         working-directory: ofox
+        env:
+          SKIP_ABI_CHECKS: "true"
         run: |
           source build/envsetup.sh
           set -eo pipefail
@@ -173,7 +175,7 @@ jobs:
           sed -i '/hal_hwcrypto/d' system/sepolicy/vendor/file_contexts 2>/dev/null || true
           lunch "${LUNCH}"
           export SKIP_ABI_CHECKS=true
-          mka adbd vendorbootimage -j4 2>&1 | tee build.log
+          mka adbd vendorbootimage -j"$(nproc)" 2>&1 | tee build.log
           bash device/nothing/${DEVICE}/.github/script/repack-stock-vendor-boot.sh 2>&1 | tee -a build.log
 
       - name: Disk space after build
